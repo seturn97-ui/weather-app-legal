@@ -38,6 +38,7 @@ a.plain{display:block;margin-top:10px;padding:12px 18px;color:var(--accent);text
 <script>
 // The invitation is in the part after "#", which never leaves this browser:
 //   #<calendar id>.<name, base64url>[.d]      (.d = the development build)
+//   #me-<email, base64url>.<name>[.d]         (someone's whole schedule, to look at)
 // It gives no access by itself; Google lets in only the invited accounts.
 (function () {
   // app, body, join, note (Android), note (iPhone), store, google, no name, broken link
@@ -60,6 +61,26 @@ a.plain{display:block;margin-top:10px;padding:12px 18px;color:var(--accent);text
     ar: ['Weather & Day', 'وصلتك دعوة لاستخدام هذا التقويم معًا.', 'الانضمام في التطبيق', 'ليس لديك التطبيق؟ سيفتح المتجر. ثبّته ثم اضغط على هذا الرابط مرة أخرى.', 'ليس لديك التطبيق؟ ثبّته أولًا ثم اضغط على هذا الرابط مرة أخرى.', 'تنزيل التطبيق', 'الإضافة إلى تقويم Google بدون التطبيق', 'تقويم مشترك', 'الرابط غير مكتمل. اطلب إرساله مرة أخرى.'],
     hi: ['Weather & Day', 'आपको यह कैलेंडर साथ में इस्तेमाल करने का आमंत्रण मिला है।', 'ऐप में शामिल हों', 'ऐप नहीं है? स्टोर खुलेगा। इंस्टॉल करके यह लिंक फिर से दबाएँ।', 'ऐप नहीं है? पहले इंस्टॉल करें, फिर यह लिंक दोबारा दबाएँ।', 'ऐप डाउनलोड करें', 'बिना ऐप के Google कैलेंडर में जोड़ें', 'साझा कैलेंडर', 'लिंक अधूरा है। कृपया इसे फिर से भेजने को कहें।']
   };
+  // Someone's whole schedule: body, button
+  var V = {
+    ko: ['일정을 보여줬어요.', '앱에서 일정 보기'],
+    en: ['Shared their schedule with you.', 'See it in the app'],
+    ja: ['予定を見せてくれました。', 'アプリで予定を見る'],
+    es: ['Te muestra su agenda.', 'Ver en la app'],
+    de: ['Zeigt dir den eigenen Kalender.', 'In der App ansehen'],
+    fr: ['Vous montre son agenda.', 'Voir dans l’appli'],
+    pt: ['Mostrou a agenda para você.', 'Ver no app'],
+    id: ['Menunjukkan jadwalnya kepadamu.', 'Lihat di aplikasi'],
+    vi: ['Đã cho bạn xem lịch.', 'Xem trong ứng dụng'],
+    tr: ['Takvimini seninle paylaştı.', 'Uygulamada gör'],
+    ru: ['Делится с вами расписанием.', 'Смотреть в приложении'],
+    zh: ['與你分享行程。', '在 App 中查看'],
+    th: ['ให้คุณดูตาราง', 'ดูในแอป'],
+    it: ['Ti mostra la sua agenda.', 'Vedi nell’app'],
+    pl: ['Pokazuje ci swój kalendarz.', 'Zobacz w aplikacji'],
+    ar: ['يشاركك جدوله.', 'عرض في التطبيق'],
+    hi: ['आपको अपना शेड्यूल दिखाया है।', 'ऐप में देखें']
+  };
   var lang = (navigator.language || 'en').slice(0, 2).toLowerCase();
   if (lang === 'in') lang = 'id';
   if (!T[lang]) lang = 'en';
@@ -67,22 +88,33 @@ a.plain{display:block;margin-top:10px;padding:12px 18px;color:var(--accent);text
   document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : lang;
   if (lang === 'ar') document.documentElement.dir = 'rtl';
   function el(id) { return document.getElementById(id); }
+  function text(code) {
+    var raw = atob(code.replace(/-/g, '+').replace(/_/g, '/'));
+    return new TextDecoder().decode(Uint8Array.from(raw, function (c) { return c.charCodeAt(0); }));
+  }
+  // Google's id of the calendar in the link, or null.
+  function calendarOf(key) {
+    if (/^[A-Za-z0-9_]{5,200}$/.test(key)) return key + '@group.calendar.google.com';
+    if (!/^me-[A-Za-z0-9_-]{6,300}$/.test(key)) return null;
+    try {
+      var email = text(key.slice(3));
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : null;
+    } catch (e) { return null; }
+  }
   function show() {
     var parts = location.hash.slice(1).split('.');
     var key = parts[0], code = parts[1] || '', name = '';
     el('app').textContent = t[0];
-    if (!/^[A-Za-z0-9_]{5,200}$/.test(key) || !/^[A-Za-z0-9_-]*$/.test(code)) {
+    var calendar = calendarOf(key), schedule = key.slice(0, 3) === 'me-';
+    if (!calendar || !/^[A-Za-z0-9_-]*$/.test(code)) {
       el('name').textContent = t[7];
       el('body').textContent = t[8];
       ['join', 'note', 'google', 'store'].forEach(function (id) { el(id).hidden = true; });
       return;
     }
-    try {
-      var raw = atob(code.replace(/-/g, '+').replace(/_/g, '/'));
-      name = new TextDecoder().decode(Uint8Array.from(raw, function (c) { return c.charCodeAt(0); }));
-    } catch (e) {}
+    try { name = text(code); } catch (e) {}
     el('name').textContent = Array.from(name.trim()).slice(0, 60).join('') || t[7];
-    el('body').textContent = t[1];
+    el('body').textContent = schedule ? V[lang][0] : t[1];
 
     var pkg = 'com.seturn97.weathercalendar' + (parts[2] === 'd' ? '.debug' : '');
     var play = 'https://play.google.com/store/apps/details?id=com.seturn97.weathercalendar';
@@ -106,9 +138,9 @@ a.plain{display:block;margin-top:10px;padding:12px 18px;color:var(--accent);text
       el('join').hidden = true;
       el('note').hidden = true;
     }
-    el('join').textContent = t[2];
+    el('join').textContent = schedule ? V[lang][1] : t[2];
     el('google').href = 'https://calendar.google.com/calendar/r?cid=' +
-      encodeURIComponent(btoa(key + '@group.calendar.google.com').replace(/=+$/, ''));
+      encodeURIComponent(btoa(unescape(encodeURIComponent(calendar))).replace(/=+$/, ''));
     el('google').textContent = t[6];
     if (el('join').hidden) el('google').className = 'big';
   }
