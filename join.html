@@ -115,6 +115,19 @@ h1{font-size:1.5rem;line-height:1.35;margin:0}
       return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : null;
     } catch (e) { return null; }
   }
+  // For the app when it has to be installed first (see WaitingInvite there).
+  function copy(link) {
+    var box = document.createElement('textarea'), done = false;
+    box.value = link;
+    box.readOnly = true;
+    box.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+    document.body.appendChild(box);
+    box.select();
+    box.setSelectionRange(0, link.length);
+    try { done = document.execCommand('copy'); } catch (e) {}
+    box.remove();
+    if (!done && navigator.clipboard) navigator.clipboard.writeText(link).catch(function () {});
+  }
   function show() {
     var parts = location.hash.slice(1).split('.');
     var key = parts[0], code = parts[1] || '', name = '';
@@ -143,7 +156,10 @@ h1{font-size:1.5rem;line-height:1.35;margin:0}
     hide('eye', !schedule);
 
     var pkg = 'com.seturn97.weathercalendar' + (parts[2] === 'd' ? '.debug' : '');
-    var play = 'https://play.google.com/store/apps/details?id=com.seturn97.weathercalendar';
+    // Google Play hands the referrer to the freshly installed app, which then
+    // goes on with the copied link. Someone's email address stays out of it.
+    var play = 'https://play.google.com/store/apps/details?id=com.seturn97.weathercalendar' +
+      '&referrer=' + encodeURIComponent('invite=' + (schedule ? 'me' : key));
     var appStore = 'https://apps.apple.com/app/id6826766802';
     var query = 'join?c=' + key + '&n=' + code + '&homeWidget=1';
     var ua = navigator.userAgent;
@@ -160,7 +176,9 @@ h1{font-size:1.5rem;line-height:1.35;margin:0}
       : 'weatherapp://' + query;
     // An iPhone does not say whether the app is there: when this page is still
     // in front a moment later, it was not.
-    el('open').onclick = !ios ? null : function () {
+    el('open').onclick = function () {
+      copy(location.href);
+      if (!ios) return;
       clearTimeout(waiting);
       waiting = setTimeout(function () {
         if (!document.hidden) location.href = appStore;
