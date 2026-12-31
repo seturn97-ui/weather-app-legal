@@ -9,77 +9,89 @@
 <meta property="og:description" content="날씨와 하루 · Weather &amp; Day">
 <title>날씨와 하루 — Weather &amp; Day</title>
 <style>
-:root{color-scheme:light dark;--bg:#faf7fb;--fg:#3a3440;--muted:#7b7383;--card:#fff;--line:#e8e2ec;--accent:#8a63b8;--on:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#17141a;--fg:#e9e4ee;--muted:#a59dae;--card:#211d26;--line:#332d3a;--accent:#b99be0;--on:#17141a}}
+:root{color-scheme:light dark;--bg:#f6f1f5;--fg:#4a4a50;--muted:#77777d;--card:#fffcfa;--line:#ecdfe5;--rose:#f6cfdb;--rose-line:#e79db4;--rose-on:#8a3d58;--sky:#d4e1f5;--sky-on:#465f94;--paper:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#1a171b;--fg:#ece6ea;--muted:#aaa1a8;--card:#252126;--line:#3a3238;--rose:#5c3443;--rose-line:#a8647c;--rose-on:#ffd5e2;--sky:#33425f;--sky-on:#cfdffa;--paper:#2e282e}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px 16px;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",Roboto,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-main{width:100%;max-width:420px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:36px 24px 28px}
-svg{width:48px;height:48px;color:var(--accent)}
-.app{margin:4px 0 0;color:var(--muted);font-size:.9rem}
-h1{font-size:1.6rem;line-height:1.3;margin:14px 0 8px}
-p{margin:0 0 24px}
-a.big{display:block;padding:15px 18px;border-radius:999px;background:var(--accent);color:var(--on);font-weight:700;text-decoration:none}
-a.plain{display:block;margin-top:10px;padding:12px 18px;color:var(--accent);text-decoration:none}
-.note{margin:14px 0 0;color:var(--muted);font-size:.88rem}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",Roboto,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{width:100%;max-width:400px;text-align:center}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.app{margin:0 0 6px;color:var(--muted);font-size:.88rem}
+h1{font-size:1.5rem;line-height:1.35;margin:0}
+.sub{margin:4px 0 0}
+.pic{display:flex;align-items:flex-start;margin:24px 0 26px}
+.who{width:84px;flex:none;font-size:.82rem;line-height:1.3}
+.face{position:relative;width:56px;height:56px;margin:0 auto 6px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--sky);color:var(--sky-on)}
+.me .face{background:var(--rose);color:var(--rose-on)}
+.face>svg{width:30px;height:30px}
+.badge{position:absolute;inset-inline-end:-5px;bottom:-3px;width:25px;height:25px;border-radius:50%;background:var(--card);border:1px solid;display:flex;align-items:center;justify-content:center}
+.badge svg{width:14px;height:14px}
+.mid{flex:1;min-width:0;font-size:.85rem;line-height:1.3;font-weight:600;color:var(--rose-on)}
+.flow{display:flex;align-items:center;height:56px;margin-bottom:6px}
+.flow>svg{flex:1;min-width:0;height:14px;color:var(--rose-line)}
+.flip{transform:scaleX(-1)}
+[dir=rtl] .flow>svg{transform:scaleX(-1)}
+[dir=rtl] .flow>.flip{transform:none}
+.cal{width:56px;height:52px;flex:none;border:1.5px solid var(--rose-line);border-radius:11px;background:var(--paper);overflow:hidden}
+.cal:before{content:"";display:block;height:14px;background:var(--rose)}
+.cal i{display:inline-block;width:7px;height:7px;margin:4px 2px 0;border-radius:50%;background:var(--rose-line)}
+.cal i:nth-child(even){background:var(--sky-on);opacity:.55}
+section{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 16px 16px;margin-top:12px}
+h2{font-size:1.05rem;line-height:1.3;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row a{flex:1 1 130px;display:flex;align-items:center;justify-content:center;min-height:50px;padding:10px 14px;border-radius:999px;border:1.5px solid var(--rose);color:var(--rose-on);font-weight:700;line-height:1.25;text-decoration:none}
+.row a.fill{background:var(--rose)}
+.note{margin:10px 0 0;color:var(--muted);font-size:.84rem;line-height:1.45}
 </style>
 </head>
 <body>
 <main>
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15.5l2 2 4-4"/></svg>
 <p class="app" id="app"></p>
 <h1 id="name"></h1>
-<p id="body"></p>
-<a class="big" id="join" href="#"></a>
-<p class="note" id="note"></p>
-<a class="plain" id="store" href="#" hidden></a>
-<a class="plain" id="google" href="#" rel="noreferrer"></a>
+<p class="sub" id="sub"></p>
+<div class="pic" id="pic">
+  <div class="who"><div class="face"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.8-4 3.800-6 7.500-6s6.700 2 7.500 6"/></svg><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.500 4.500l3 3L8 19z"/></svg></span></div><span id="host"></span></div>
+  <div class="mid"><div class="flow"><svg viewBox="0 0 40 14" aria-hidden="true"><path stroke-dasharray="3 4" d="M4 7h29"/><path d="M31 2l5 5-5 5"/></svg><div class="cal" aria-hidden="true"><i></i><i></i><i></i><br><i></i><i></i><i></i></div><svg id="arrow" viewBox="0 0 40 14" aria-hidden="true"><path stroke-dasharray="3 4" d="M4 7h29"/><path d="M31 2l5 5-5 5"/></svg></div><span id="can"></span></div>
+  <div class="who me"><div class="face"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20c.8-4 3.800-6 7.500-6s6.700 2 7.500 6"/></svg><span class="badge"><svg id="pen" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.500 4.500l3 3L8 19z"/></svg><svg id="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="2.800"/></svg></span></div><span id="me"></span></div>
+</div>
+<section id="withApp">
+  <h2 id="withAppTitle"></h2>
+  <div class="row"><a class="fill" id="open" href="#"></a><a id="store" href="#" hidden></a></div>
+  <p class="note" id="note"></p>
+</section>
+<section id="noApp">
+  <h2 id="noAppTitle"></h2>
+  <div class="row"><a id="google" href="#" rel="noreferrer"></a></div>
+  <p class="note" id="account"></p>
+</section>
 </main>
 <script>
 // The invitation is in the part after "#", which never leaves this browser:
 //   #<calendar id>.<name, base64url>[.d]      (.d = the development build)
 //   #me-<email, base64url>.<name>[.d]         (someone's whole schedule, to look at)
 // It gives no access by itself; Google lets in only the invited accounts.
+//
+// Two choices only: with the app, or without it. A picture says what the
+// invitation is: both write in the calendar, or the invited person only looks.
 (function () {
-  // app, body, join, note (Android), note (iPhone), store, google, no name, broken link
   var T = {
-    ko: ['날씨와 하루', '일정을 함께 쓰자는 초대예요.', '앱에서 참여하기', '앱이 없으면 설치 화면이 열려요. 설치한 뒤 이 링크를 다시 눌러 주세요.', '앱이 없다면 먼저 설치한 뒤 이 링크를 다시 눌러 주세요.', '앱 설치하기', '앱 없이 구글 캘린더에 추가', '공유 캘린더', '링크가 잘못됐어요. 초대한 분에게 다시 보내 달라고 해 주세요.'],
-    en: ['Weather & Day', 'You’re invited to share this calendar.', 'Join in the app', 'No app yet? The store opens. Install it, then tap this link again.', 'No app yet? Install it first, then tap this link again.', 'Get the app', 'Add to Google Calendar instead', 'Shared calendar', 'This link isn’t complete. Please ask for it again.'],
-    ja: ['Weather & Day', '予定を一緒に使う招待が届きました。', 'アプリで参加する', 'アプリがない場合はストアが開きます。インストール後、もう一度このリンクを開いてください。', 'アプリがない場合は、インストールしてからもう一度このリンクを開いてください。', 'アプリを入手', 'アプリなしでGoogleカレンダーに追加', '共有カレンダー', 'リンクが正しくありません。もう一度送ってもらってください。'],
-    es: ['Weather & Day', 'Te han invitado a compartir este calendario.', 'Unirme en la app', '¿No tienes la app? Se abrirá la tienda. Instálala y vuelve a tocar este enlace.', '¿No tienes la app? Instálala primero y vuelve a tocar este enlace.', 'Descargar la app', 'Añadir a Google Calendar sin la app', 'Calendario compartido', 'El enlace está incompleto. Pide que te lo envíen de nuevo.'],
-    de: ['Weather & Day', 'Du bist eingeladen, diesen Kalender mitzunutzen.', 'In der App beitreten', 'Noch keine App? Dann öffnet sich der Store. Tippe nach der Installation erneut auf den Link.', 'Noch keine App? Installiere sie zuerst und tippe dann erneut auf den Link.', 'App holen', 'Ohne App zu Google Kalender hinzufügen', 'Geteilter Kalender', 'Der Link ist unvollständig. Bitte lass ihn dir noch einmal schicken.'],
-    fr: ['Weather & Day', 'Vous êtes invité à partager cet agenda.', 'Rejoindre dans l’appli', 'Pas encore l’appli ? Le store s’ouvre. Installez-la, puis touchez à nouveau ce lien.', 'Pas encore l’appli ? Installez-la d’abord, puis touchez à nouveau ce lien.', 'Obtenir l’appli', 'Ajouter à Google Agenda sans l’appli', 'Agenda partagé', 'Ce lien est incomplet. Demandez qu’on vous le renvoie.'],
-    pt: ['Weather & Day', 'Você recebeu um convite para usar esta agenda.', 'Participar no app', 'Ainda não tem o app? A loja vai abrir. Instale e toque neste link de novo.', 'Ainda não tem o app? Instale primeiro e toque neste link de novo.', 'Baixar o app', 'Adicionar ao Google Agenda sem o app', 'Agenda compartilhada', 'O link está incompleto. Peça para enviarem de novo.'],
-    id: ['Weather & Day', 'Kamu diundang memakai kalender ini bersama.', 'Gabung lewat aplikasi', 'Belum punya aplikasinya? Toko aplikasi akan terbuka. Setelah terpasang, ketuk tautan ini lagi.', 'Belum punya aplikasinya? Pasang dulu, lalu ketuk tautan ini lagi.', 'Pasang aplikasi', 'Tambahkan ke Google Kalender tanpa aplikasi', 'Kalender bersama', 'Tautannya tidak lengkap. Minta dikirim ulang, ya.'],
-    vi: ['Weather & Day', 'Bạn được mời dùng chung lịch này.', 'Tham gia trong ứng dụng', 'Chưa có ứng dụng? Cửa hàng sẽ mở ra. Cài xong, hãy chạm lại liên kết này.', 'Chưa có ứng dụng? Hãy cài trước rồi chạm lại liên kết này.', 'Tải ứng dụng', 'Thêm vào Lịch Google, không cần ứng dụng', 'Lịch chia sẻ', 'Liên kết không đầy đủ. Hãy nhờ gửi lại.'],
-    tr: ['Weather & Day', 'Bu takvimi birlikte kullanmaya davet edildin.', 'Uygulamada katıl', 'Uygulama yok mu? Mağaza açılır. Yükledikten sonra bu bağlantıya yeniden dokun.', 'Uygulama yok mu? Önce yükle, sonra bu bağlantıya yeniden dokun.', 'Uygulamayı indir', 'Uygulamasız Google Takvim’e ekle', 'Ortak takvim', 'Bağlantı eksik. Yeniden göndermelerini iste.'],
-    ru: ['Weather & Day', 'Вас приглашают вести этот календарь вместе.', 'Присоединиться в приложении', 'Нет приложения? Откроется магазин. После установки нажмите на эту ссылку ещё раз.', 'Нет приложения? Сначала установите его, затем нажмите на эту ссылку ещё раз.', 'Скачать приложение', 'Добавить в Google Календарь без приложения', 'Общий календарь', 'Ссылка неполная. Попросите прислать её ещё раз.'],
-    zh: ['Weather & Day', '你受邀一起使用這個行事曆。', '在 App 中加入', '還沒有 App？會開啟商店，安裝後請再點一次這個連結。', '還沒有 App？請先安裝，再點一次這個連結。', '下載 App', '不用 App，加到 Google 日曆', '共用行事曆', '連結不完整，請對方重新傳送。'],
-    th: ['Weather & Day', 'คุณได้รับเชิญให้ใช้ปฏิทินนี้ร่วมกัน', 'เข้าร่วมในแอป', 'ยังไม่มีแอปใช่ไหม ร้านค้าจะเปิดขึ้น ติดตั้งแล้วแตะลิงก์นี้อีกครั้ง', 'ยังไม่มีแอปใช่ไหม ติดตั้งก่อน แล้วแตะลิงก์นี้อีกครั้ง', 'ดาวน์โหลดแอป', 'เพิ่มใน Google ปฏิทินโดยไม่ใช้แอป', 'ปฏิทินที่แชร์', 'ลิงก์ไม่สมบูรณ์ โปรดขอให้ส่งมาใหม่'],
-    it: ['Weather & Day', 'Ti hanno invitato a condividere questo calendario.', 'Partecipa nell’app', 'Non hai l’app? Si apre lo store. Installala, poi tocca di nuovo questo link.', 'Non hai l’app? Installala prima, poi tocca di nuovo questo link.', 'Scarica l’app', 'Aggiungi a Google Calendar senza app', 'Calendario condiviso', 'Il link è incompleto. Chiedi di inviartelo di nuovo.'],
-    pl: ['Weather & Day', 'Masz zaproszenie do wspólnego kalendarza.', 'Dołącz w aplikacji', 'Nie masz aplikacji? Otworzy się sklep. Po instalacji dotknij tego linku ponownie.', 'Nie masz aplikacji? Najpierw ją zainstaluj, a potem dotknij tego linku ponownie.', 'Pobierz aplikację', 'Dodaj do Kalendarza Google bez aplikacji', 'Wspólny kalendarz', 'Link jest niepełny. Poproś o ponowne wysłanie.'],
-    ar: ['Weather & Day', 'وصلتك دعوة لاستخدام هذا التقويم معًا.', 'الانضمام في التطبيق', 'ليس لديك التطبيق؟ سيفتح المتجر. ثبّته ثم اضغط على هذا الرابط مرة أخرى.', 'ليس لديك التطبيق؟ ثبّته أولًا ثم اضغط على هذا الرابط مرة أخرى.', 'تنزيل التطبيق', 'الإضافة إلى تقويم Google بدون التطبيق', 'تقويم مشترك', 'الرابط غير مكتمل. اطلب إرساله مرة أخرى.'],
-    hi: ['Weather & Day', 'आपको यह कैलेंडर साथ में इस्तेमाल करने का आमंत्रण मिला है।', 'ऐप में शामिल हों', 'ऐप नहीं है? स्टोर खुलेगा। इंस्टॉल करके यह लिंक फिर से दबाएँ।', 'ऐप नहीं है? पहले इंस्टॉल करें, फिर यह लिंक दोबारा दबाएँ।', 'ऐप डाउनलोड करें', 'बिना ऐप के Google कैलेंडर में जोड़ें', 'साझा कैलेंडर', 'लिंक अधूरा है। कृपया इसे फिर से भेजने को कहें।']
-  };
-  // Someone's whole schedule: body, button
-  var V = {
-    ko: ['일정을 보여줬어요.', '앱에서 일정 보기'],
-    en: ['Shared their schedule with you.', 'See it in the app'],
-    ja: ['予定を見せてくれました。', 'アプリで予定を見る'],
-    es: ['Te muestra su agenda.', 'Ver en la app'],
-    de: ['Zeigt dir den eigenen Kalender.', 'In der App ansehen'],
-    fr: ['Vous montre son agenda.', 'Voir dans l’appli'],
-    pt: ['Mostrou a agenda para você.', 'Ver no app'],
-    id: ['Menunjukkan jadwalnya kepadamu.', 'Lihat di aplikasi'],
-    vi: ['Đã cho bạn xem lịch.', 'Xem trong ứng dụng'],
-    tr: ['Takvimini seninle paylaştı.', 'Uygulamada gör'],
-    ru: ['Делится с вами расписанием.', 'Смотреть в приложении'],
-    zh: ['與你分享行程。', '在 App 中查看'],
-    th: ['ให้คุณดูตาราง', 'ดูในแอป'],
-    it: ['Ti mostra la sua agenda.', 'Vedi nell’app'],
-    pl: ['Pokazuje ci swój kalendarz.', 'Zobacz w aplikacji'],
-    ar: ['يشاركك جدوله.', 'عرض في التطبيق'],
-    hi: ['आपको अपना शेड्यूल दिखाया है।', 'ऐप में देखें']
+    ko: {"share": "캘린더를 함께 써요", "schedule": "{n}님이 일정을 보여줬어요", "both": "함께 적어요", "look": "나는 보기만 해요", "me": "나", "host": "초대한 분", "withApp": "앱으로 보기", "noApp": "앱 없이 보기", "open": "앱 열기", "add": "구글 캘린더에 추가", "account": "초대받은 구글 계정으로 로그인해 주세요.", "app": "날씨와 하루", "noteAndroid": "앱이 없으면 설치 화면이 열려요. 설치한 뒤 이 링크를 다시 눌러 주세요.", "noteIos": "앱이 없다면 먼저 설치한 뒤 이 링크를 다시 눌러 주세요.", "install": "앱 설치하기", "noName": "공유 캘린더", "broken": "링크가 잘못됐어요. 초대한 분에게 다시 보내 달라고 해 주세요."},
+    en: {"share": "Let’s share a calendar", "schedule": "{n} shared their schedule with you", "both": "Both can add events", "look": "You can only view", "me": "Me", "host": "Host", "withApp": "With the app", "noApp": "Without the app", "open": "Open the app", "add": "Add to Google Calendar", "account": "Sign in with the Google account that was invited.", "app": "Weather & Day", "noteAndroid": "No app yet? The store opens. Install it, then tap this link again.", "noteIos": "No app yet? Install it first, then tap this link again.", "install": "Get the app", "noName": "Shared calendar", "broken": "This link isn’t complete. Please ask for it again."},
+    ja: {"share": "カレンダーを一緒に使おう", "schedule": "{n}さんが予定を見せてくれました", "both": "一緒に書き込む", "look": "自分は見るだけ", "me": "自分", "host": "招待した人", "withApp": "アプリで見る", "noApp": "アプリなしで見る", "open": "アプリを開く", "add": "Googleカレンダーに追加", "account": "招待されたGoogleアカウントでログインしてください。", "app": "Weather & Day", "noteAndroid": "アプリがない場合はストアが開きます。インストール後、もう一度このリンクを開いてください。", "noteIos": "アプリがない場合は、インストールしてからもう一度このリンクを開いてください。", "install": "アプリを入手", "noName": "共有カレンダー", "broken": "リンクが正しくありません。もう一度送ってもらってください。"},
+    es: {"share": "Compartamos calendario", "schedule": "{n} te muestra su agenda", "both": "Ambos añaden eventos", "look": "Solo puedes verla", "me": "Yo", "host": "Quien invita", "withApp": "Con la app", "noApp": "Sin la app", "open": "Abrir la app", "add": "Añadir a Google Calendar", "account": "Inicia sesión con la cuenta de Google invitada.", "app": "Weather & Day", "noteAndroid": "¿No tienes la app? Se abrirá la tienda. Instálala y vuelve a tocar este enlace.", "noteIos": "¿No tienes la app? Instálala primero y vuelve a tocar este enlace.", "install": "Descargar la app", "noName": "Calendario compartido", "broken": "El enlace está incompleto. Pide que te lo envíen de nuevo."},
+    de: {"share": "Teilen wir einen Kalender", "schedule": "{n} zeigt dir den eigenen Kalender", "both": "Beide tragen ein", "look": "Du siehst nur zu", "me": "Ich", "host": "Gastgeber", "withApp": "Mit der App", "noApp": "Ohne App", "open": "App öffnen", "add": "Zu Google Kalender hinzufügen", "account": "Melde dich mit dem eingeladenen Google-Konto an.", "app": "Weather & Day", "noteAndroid": "Noch keine App? Dann öffnet sich der Store. Tippe nach der Installation erneut auf den Link.", "noteIos": "Noch keine App? Installiere sie zuerst und tippe dann erneut auf den Link.", "install": "App holen", "noName": "Geteilter Kalender", "broken": "Der Link ist unvollständig. Bitte lass ihn dir noch einmal schicken."},
+    fr: {"share": "Partageons un agenda", "schedule": "{n} vous montre son agenda", "both": "Chacun peut ajouter", "look": "Consultation seule", "me": "Moi", "host": "Votre hôte", "withApp": "Avec l’appli", "noApp": "Sans l’appli", "open": "Ouvrir l’appli", "add": "Ajouter à Google Agenda", "account": "Connectez-vous avec le compte Google invité.", "app": "Weather & Day", "noteAndroid": "Pas encore l’appli ? Le store s’ouvre. Installez-la, puis touchez à nouveau ce lien.", "noteIos": "Pas encore l’appli ? Installez-la d’abord, puis touchez à nouveau ce lien.", "install": "Obtenir l’appli", "noName": "Agenda partagé", "broken": "Ce lien est incomplet. Demandez qu’on vous le renvoie."},
+    pt: {"share": "Vamos dividir uma agenda", "schedule": "{n} mostrou a agenda para você", "both": "Os dois adicionam", "look": "Você só pode ver", "me": "Eu", "host": "Quem convidou", "withApp": "Com o app", "noApp": "Sem o app", "open": "Abrir o app", "add": "Adicionar ao Google Agenda", "account": "Entre com a conta Google que foi convidada.", "app": "Weather & Day", "noteAndroid": "Ainda não tem o app? A loja vai abrir. Instale e toque neste link de novo.", "noteIos": "Ainda não tem o app? Instale primeiro e toque neste link de novo.", "install": "Baixar o app", "noName": "Agenda compartilhada", "broken": "O link está incompleto. Peça para enviarem de novo."},
+    id: {"share": "Yuk, pakai kalender bersama", "schedule": "{n} menunjukkan jadwalnya", "both": "Sama-sama mengisi", "look": "Kamu hanya bisa melihat", "me": "Aku", "host": "Pengundang", "withApp": "Dengan aplikasi", "noApp": "Tanpa aplikasi", "open": "Buka aplikasi", "add": "Tambahkan ke Google Kalender", "account": "Masuk dengan akun Google yang diundang.", "app": "Weather & Day", "noteAndroid": "Belum punya aplikasinya? Toko aplikasi akan terbuka. Setelah terpasang, ketuk tautan ini lagi.", "noteIos": "Belum punya aplikasinya? Pasang dulu, lalu ketuk tautan ini lagi.", "install": "Pasang aplikasi", "noName": "Kalender bersama", "broken": "Tautannya tidak lengkap. Minta dikirim ulang, ya."},
+    vi: {"share": "Cùng dùng chung lịch nhé", "schedule": "{n} đã cho bạn xem lịch", "both": "Cùng thêm sự kiện", "look": "Bạn chỉ xem được", "me": "Tôi", "host": "Người mời", "withApp": "Dùng ứng dụng", "noApp": "Không cần ứng dụng", "open": "Mở ứng dụng", "add": "Thêm vào Lịch Google", "account": "Hãy đăng nhập bằng tài khoản Google được mời.", "app": "Weather & Day", "noteAndroid": "Chưa có ứng dụng? Cửa hàng sẽ mở ra. Cài xong, hãy chạm lại liên kết này.", "noteIos": "Chưa có ứng dụng? Hãy cài trước rồi chạm lại liên kết này.", "install": "Tải ứng dụng", "noName": "Lịch chia sẻ", "broken": "Liên kết không đầy đủ. Hãy nhờ gửi lại."},
+    tr: {"share": "Takvimi paylaşalım", "schedule": "{n} takvimini seninle paylaştı", "both": "İkiniz de eklersiniz", "look": "Yalnızca görebilirsin", "me": "Ben", "host": "Davet eden", "withApp": "Uygulamayla", "noApp": "Uygulamasız", "open": "Uygulamayı aç", "add": "Google Takvim’e ekle", "account": "Davet edilen Google hesabıyla giriş yap.", "app": "Weather & Day", "noteAndroid": "Uygulama yok mu? Mağaza açılır. Yükledikten sonra bu bağlantıya yeniden dokun.", "noteIos": "Uygulama yok mu? Önce yükle, sonra bu bağlantıya yeniden dokun.", "install": "Uygulamayı indir", "noName": "Ortak takvim", "broken": "Bağlantı eksik. Yeniden göndermelerini iste."},
+    ru: {"share": "Общий календарь для нас", "schedule": "{n} делится с вами расписанием", "both": "Добавляют оба", "look": "Только просмотр", "me": "Я", "host": "Кто пригласил", "withApp": "В приложении", "noApp": "Без приложения", "open": "Открыть приложение", "add": "Добавить в Google Календарь", "account": "Войдите в приглашённый аккаунт Google.", "app": "Weather & Day", "noteAndroid": "Нет приложения? Откроется магазин. После установки нажмите на эту ссылку ещё раз.", "noteIos": "Нет приложения? Сначала установите его, затем нажмите на эту ссылку ещё раз.", "install": "Скачать приложение", "noName": "Общий календарь", "broken": "Ссылка неполная. Попросите прислать её ещё раз."},
+    zh: {"share": "一起使用行事曆", "schedule": "{n} 與你分享行程", "both": "一起填寫", "look": "你只能查看", "me": "我", "host": "邀請人", "withApp": "用 App 查看", "noApp": "不用 App 查看", "open": "開啟 App", "add": "加到 Google 日曆", "account": "請用受邀的 Google 帳號登入。", "app": "Weather & Day", "noteAndroid": "還沒有 App？會開啟商店，安裝後請再點一次這個連結。", "noteIos": "還沒有 App？請先安裝，再點一次這個連結。", "install": "下載 App", "noName": "共用行事曆", "broken": "連結不完整，請對方重新傳送。"},
+    th: {"share": "มาใช้ปฏิทินร่วมกัน", "schedule": "{n} ให้คุณดูตาราง", "both": "ช่วยกันเพิ่มกิจกรรม", "look": "คุณดูได้อย่างเดียว", "me": "ฉัน", "host": "ผู้เชิญ", "withApp": "ดูในแอป", "noApp": "ดูโดยไม่ใช้แอป", "open": "เปิดแอป", "add": "เพิ่มใน Google ปฏิทิน", "account": "โปรดเข้าสู่ระบบด้วยบัญชี Google ที่ได้รับเชิญ", "app": "Weather & Day", "noteAndroid": "ยังไม่มีแอปใช่ไหม ร้านค้าจะเปิดขึ้น ติดตั้งแล้วแตะลิงก์นี้อีกครั้ง", "noteIos": "ยังไม่มีแอปใช่ไหม ติดตั้งก่อน แล้วแตะลิงก์นี้อีกครั้ง", "install": "ดาวน์โหลดแอป", "noName": "ปฏิทินที่แชร์", "broken": "ลิงก์ไม่สมบูรณ์ โปรดขอให้ส่งมาใหม่"},
+    it: {"share": "Condividiamo un calendario", "schedule": "{n} ti mostra la sua agenda", "both": "Aggiungete entrambi", "look": "Puoi solo vedere", "me": "Io", "host": "Chi invita", "withApp": "Con l’app", "noApp": "Senza app", "open": "Apri l’app", "add": "Aggiungi a Google Calendar", "account": "Accedi con l’account Google invitato.", "app": "Weather & Day", "noteAndroid": "Non hai l’app? Si apre lo store. Installala, poi tocca di nuovo questo link.", "noteIos": "Non hai l’app? Installala prima, poi tocca di nuovo questo link.", "install": "Scarica l’app", "noName": "Calendario condiviso", "broken": "Il link è incompleto. Chiedi di inviartelo di nuovo."},
+    pl: {"share": "Miejmy wspólny kalendarz", "schedule": "{n} pokazuje ci swój kalendarz", "both": "Dodajecie razem", "look": "Tylko podgląd", "me": "Ja", "host": "Zaprasza", "withApp": "W aplikacji", "noApp": "Bez aplikacji", "open": "Otwórz aplikację", "add": "Dodaj do Kalendarza Google", "account": "Zaloguj się na zaproszone konto Google.", "app": "Weather & Day", "noteAndroid": "Nie masz aplikacji? Otworzy się sklep. Po instalacji dotknij tego linku ponownie.", "noteIos": "Nie masz aplikacji? Najpierw ją zainstaluj, a potem dotknij tego linku ponownie.", "install": "Pobierz aplikację", "noName": "Wspólny kalendarz", "broken": "Link jest niepełny. Poproś o ponowne wysłanie."},
+    ar: {"share": "لنتشارك تقويمًا", "schedule": "{n} يشاركك جدوله", "both": "الإضافة للطرفين", "look": "للعرض فقط", "me": "أنا", "host": "صاحب الدعوة", "withApp": "عبر التطبيق", "noApp": "بدون التطبيق", "open": "فتح التطبيق", "add": "الإضافة إلى تقويم Google", "account": "سجّل الدخول بحساب Google المدعو.", "app": "Weather & Day", "noteAndroid": "ليس لديك التطبيق؟ سيفتح المتجر. ثبّته ثم اضغط على هذا الرابط مرة أخرى.", "noteIos": "ليس لديك التطبيق؟ ثبّته أولًا ثم اضغط على هذا الرابط مرة أخرى.", "install": "تنزيل التطبيق", "noName": "تقويم مشترك", "broken": "الرابط غير مكتمل. اطلب إرساله مرة أخرى."},
+    hi: {"share": "साथ में कैलेंडर इस्तेमाल करें", "schedule": "{n} ने अपना शेड्यूल दिखाया है", "both": "दोनों जोड़ सकते हैं", "look": "आप सिर्फ़ देख सकते हैं", "me": "मैं", "host": "न्योता देने वाले", "withApp": "ऐप के साथ", "noApp": "बिना ऐप के", "open": "ऐप खोलें", "add": "Google कैलेंडर में जोड़ें", "account": "आमंत्रित Google खाते से साइन इन करें।", "app": "Weather & Day", "noteAndroid": "ऐप नहीं है? स्टोर खुलेगा। इंस्टॉल करके यह लिंक फिर से दबाएँ।", "noteIos": "ऐप नहीं है? पहले इंस्टॉल करें, फिर यह लिंक दोबारा दबाएँ।", "install": "ऐप डाउनलोड करें", "noName": "साझा कैलेंडर", "broken": "लिंक अधूरा है। कृपया इसे फिर से भेजने को कहें।"}
   };
   var lang = (navigator.language || 'en').slice(0, 2).toLowerCase();
   if (lang === 'in') lang = 'id';
@@ -88,6 +100,8 @@ a.plain{display:block;margin-top:10px;padding:12px 18px;color:var(--accent);text
   document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : lang;
   if (lang === 'ar') document.documentElement.dir = 'rtl';
   function el(id) { return document.getElementById(id); }
+  function put(id, value) { el(id).textContent = value; }
+  function hide(id, yes) { if (yes) el(id).setAttribute('hidden', ''); else el(id).removeAttribute('hidden'); }
   function text(code) {
     var raw = atob(code.replace(/-/g, '+').replace(/_/g, '/'));
     return new TextDecoder().decode(Uint8Array.from(raw, function (c) { return c.charCodeAt(0); }));
@@ -104,17 +118,29 @@ a.plain{display:block;margin-top:10px;padding:12px 18px;color:var(--accent);text
   function show() {
     var parts = location.hash.slice(1).split('.');
     var key = parts[0], code = parts[1] || '', name = '';
-    el('app').textContent = t[0];
+    put('app', t.app);
     var calendar = calendarOf(key), schedule = key.slice(0, 3) === 'me-';
-    if (!calendar || !/^[A-Za-z0-9_-]*$/.test(code)) {
-      el('name').textContent = t[7];
-      el('body').textContent = t[8];
-      ['join', 'note', 'google', 'store'].forEach(function (id) { el(id).hidden = true; });
+    var broken = !calendar || !/^[A-Za-z0-9_-]*$/.test(code);
+    ['pic', 'withApp', 'noApp'].forEach(function (id) { hide(id, broken); });
+    hide('sub', false);
+    if (broken) {
+      put('name', t.noName);
+      put('sub', t.broken);
       return;
     }
     try { name = text(code); } catch (e) {}
-    el('name').textContent = Array.from(name.trim()).slice(0, 60).join('') || t[7];
-    el('body').textContent = schedule ? V[lang][0] : t[1];
+    name = Array.from(name.trim()).slice(0, 60).join('');
+    // A function, so that a "$" in the name stays as it is.
+    put('name', schedule && name ? t.schedule.replace('{n}', function () { return name; }) : name || t.noName);
+    put('sub', t.share);
+    hide('sub', schedule);
+
+    put('host', t.host);
+    put('me', t.me);
+    put('can', schedule ? t.look : t.both);
+    el('arrow').setAttribute('class', schedule ? '' : 'flip');
+    hide('pen', schedule);
+    hide('eye', !schedule);
 
     var pkg = 'com.seturn97.weathercalendar' + (parts[2] === 'd' ? '.debug' : '');
     var play = 'https://play.google.com/store/apps/details?id=com.seturn97.weathercalendar';
@@ -123,26 +149,33 @@ a.plain{display:block;margin-top:10px;padding:12px 18px;color:var(--accent);text
     var ua = navigator.userAgent;
     var android = /Android/i.test(ua);
     var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    put('withAppTitle', t.withApp);
+    put('open', t.open);
+    put('store', t.install);
+    hide('withApp', !android && !ios);
+    // Android opens the store by itself when the app is missing; an iPhone
+    // cannot, so it gets a second button.
+    hide('store', !ios);
     if (android) {
-      // One button for both: opens the app, or its store page when missing.
-      el('join').href = 'intent://' + query + '#Intent;scheme=weatherapp;package=' + pkg +
+      el('open').href = 'intent://' + query + '#Intent;scheme=weatherapp;package=' + pkg +
         ';S.browser_fallback_url=' + encodeURIComponent(play) + ';end';
-      el('note').textContent = t[3];
+      put('note', t.noteAndroid);
     } else if (ios) {
-      el('join').href = 'weatherapp://' + query;
-      el('note').textContent = t[4];
+      el('open').href = 'weatherapp://' + query;
       el('store').href = appStore;
-      el('store').textContent = t[5];
-      el('store').hidden = false;
-    } else {
-      el('join').hidden = true;
-      el('note').hidden = true;
+      put('note', t.noteIos);
     }
-    el('join').textContent = schedule ? V[lang][1] : t[2];
-    el('google').href = 'https://calendar.google.com/calendar/r?cid=' +
+
+    var google = 'https://calendar.google.com/calendar/r?cid=' +
       encodeURIComponent(btoa(unescape(encodeURIComponent(calendar))).replace(/=+$/, ''));
-    el('google').textContent = t[6];
-    if (el('join').hidden) el('google').className = 'big';
+    // Google refuses to sign anyone in inside a messenger's own browser:
+    // KakaoTalk and LINE are asked to open it in the phone's browser.
+    if (/KAKAOTALK/i.test(ua)) google = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(google);
+    else if (/ Line\//i.test(ua)) google += '&openExternalBrowser=1';
+    put('noAppTitle', t.noApp);
+    el('google').href = google;
+    put('google', t.add);
+    put('account', t.account);
   }
   addEventListener('hashchange', show);
   show();
