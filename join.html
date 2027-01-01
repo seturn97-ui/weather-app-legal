@@ -47,6 +47,7 @@ h1{font-size:1.5rem;line-height:1.35;margin:0}
 .fold{margin-top:10px;padding-top:16px;border-top:1px solid var(--line)}
 #note{margin:0 0 18px}
 .note{margin:10px 0 0;color:var(--muted);font-size:.84rem;line-height:1.45}
+body.opening>*{visibility:hidden}
 </style>
 </head>
 <body>
@@ -225,12 +226,17 @@ h1{font-size:1.5rem;line-height:1.35;margin:0}
       if (sessionStorage.getItem('opened') === location.hash) return;
       sessionStorage.setItem('opened', location.hash);
     } catch (e) { return; }
-    setTimeout(function () { if (!document.hidden) location.href = address; }, 300);
+    // Nothing to read for the blink before the app is there: the page shows
+    // itself only when the app did not open, or on coming back to it.
+    document.body.classList.add('opening');
+    setTimeout(reveal, 1500);
+    setTimeout(function () { if (!document.hidden) location.href = address; }, 50);
   }
+  function reveal() { document.body.classList.remove('opening'); }
   // The app has opened: no store any more, not even after coming back.
   function opened() { clearTimeout(waiting); }
   addEventListener('pagehide', opened);
-  document.addEventListener('visibilitychange', function () { if (document.hidden) opened(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) opened(); else reveal(); });
   addEventListener('hashchange', show);
   show();
 })();
